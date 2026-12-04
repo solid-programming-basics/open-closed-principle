@@ -7,24 +7,16 @@ public class CookieFactory {
     public Cookie create(HeaderType headerType, String value) {
         switch (headerType) {
             case SESSION: {
-                Cookie cookie = new Cookie(headerType.name(), value);
-                cookie.setMaxAge(1000);
-                cookie.setSecure(true);
-                cookie.setDomain("security");
-                return cookie;
+                CookieCreator creator = new SessionCookie();
+                return creator.create(value);
             }
             case ISM: {
-                Cookie cookie = new Cookie(headerType.name(), value);
-                cookie.setDomain("ism");
-                cookie.setSecure(true);
-                return cookie;
+                CookieCreator creator = new IsmCookie();
+                return creator.create(value);
             }
             default: {
-                Cookie cookie = new Cookie("default", value);
-                cookie.setPath("/applications/" + value);
-                return cookie;
-
-
+                CookieCreator creator = new DefaultCookie();
+                return creator.create(value);
             }
         }
     }
