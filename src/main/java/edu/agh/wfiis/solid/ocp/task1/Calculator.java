@@ -1,23 +1,34 @@
 package edu.agh.wfiis.solid.ocp.task1;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.IntBinaryOperator;
+
 public class Calculator {
 
-    public Number calculate(String[] args) {
-        int val1 = Integer.valueOf(args[0]);
-        int val2 = Integer.valueOf(args[2]);
-        String operator = args[1];
+    private final Map<String, IntBinaryOperator> operations;
 
-        int result;
-        if ("+".equals(operator)) {
-            result = val1 + val2;
-            System.out.println(result);
-            return result;
-        } else if ("-".equals(operator)) {
-            result = val1 - val2;
-            System.out.println(result);
-            return result;
+    public Calculator() {
+        this(StandardOperations.create());
+    }
+
+    Calculator(Map<String, IntBinaryOperator> operations) {
+        this.operations = new HashMap<>(operations);
+    }
+
+    public Number calculate(String[] args) {
+        int left = Integer.parseInt(args[0]);
+        int right = Integer.parseInt(args[2]);
+        String symbol = args[1];
+
+        IntBinaryOperator operation = operations.get(symbol);
+        if (operation == null) {
+            throw new IllegalArgumentException(symbol + " is not supported");
         }
-        throw new IllegalArgumentException(operator + " is not supported");
+
+        int result = operation.applyAsInt(left, right);
+        System.out.println(result);
+        return result;
     }
 
     public static void main(String[] args) {
