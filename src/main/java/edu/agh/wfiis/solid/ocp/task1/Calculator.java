@@ -4,6 +4,7 @@ import java.util.Map;
 
 public class Calculator {
 
+    // This can be in a separate Selector class
     private final Map<String, Operation> operations = Operations.getAll();
 
     public Number calculate(String[] args) {
@@ -13,7 +14,7 @@ public class Calculator {
 
         Operation operation = operations.get(operator);
 
-        int result = operation.calculate(val1, val2);
+        double result = operation.calculate(val1, val2);
         System.out.println(result);
         return result;
     }
